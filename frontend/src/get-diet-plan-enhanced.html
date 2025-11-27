@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Diet Plan - Your Smart Diet Assistant</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <link rel="stylesheet" href="styles/dashboard.css">
+    <link rel="stylesheet" href="styles/enhanced.css">
+    <link rel="stylesheet" href="styles/form-enhanced.css">
+    <link rel="stylesheet" href="styles/sidebar-collapsible.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <!-- Collapsible Sidebar -->
+        <aside class="sidebar collapsible" id="sidebar">
+            <div class="sidebar-header">
+                <button class="sidebar-toggle" onclick="toggleSidebarCollapse()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
+                    </svg>
+                </button>
+                <div class="logo">
+                    <div class="logo-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+                            <circle cx="12" cy="12" r="10" fill="#22C55E"/>
+                            <path d="M12 6C10.9 6 10 6.9 10 8C10 9.1 10.9 10 12 10C13.1 10 14 9.1 14 8C14 6.9 13.1 6 12 6Z" fill="white"/>
+                            <path d="M12 11C9.8 11 8 12.8 8 15V16H16V15C16 12.8 14.2 11 12 11Z" fill="white"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Diet Assistant</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <!-- Main Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Main</div>
+                    <a href="dashboard-enhanced.html" class="nav-item" data-tooltip="Home">
+                        <div class="nav-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+                                <polyline points="9 22 9 12 15 12 15 22"/>
+                            </svg>
+                        </div>
+                        <span class="nav-text">Home</span>
+                    </a>
+                </div>
+
+                <!-- Tools Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Tools</div>
+                    <a href="get-diet-plan-enhanced.html" class="nav-item active" data-tooltip="Get Diet Plan">
+                        <div class="nav-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                            </svg>
+                        </div>
+                        <span class="nav-text">Get Diet Plan</span>
+                    </a>
+                    <a href="change-diet.html" class="nav-item" data-tooltip="Meal Planner">
+                        <div class="nav-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                            </svg>
+                        </div>
+                        <span class="nav-text">Meal Planner</span>
+                    </a>
+                    <a href="progress.html" class="nav-item" data-tooltip="Progress">
+                        <div class="nav-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 20V10M12 20V4M6 20v-6"/>
+                            </svg>
+                        </div>
+                        <span class="nav-text">Progress</span>
+                    </a>
+                </div>
+
+                <!-- Settings Section -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Settings</div>
+                    <a href="settings.html" class="nav-item" data-tooltip="Settings">
+                        <div class="nav-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="3"/>
+                                <path d="M12 1v6m0 6v6"/>
+                            </svg>
+                        </div>
+                        <span class="nav-text">Settings</span>
+                    </a>
+                    <a href="#" class="nav-item" onclick="logout()" data-tooltip="Logout">
+                        <div class="nav-icon-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/>
+                            </svg>
+                        </div>
+                        <span class="nav-text">Logout</span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile-sidebar">
+                    <div class="user-avatar-sidebar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="User">
+                    </div>
+                    <div class="user-info-sidebar">
+                        <div class="user-name-sidebar">John Doe</div>
+                        <div class="user-status-sidebar">Premium</div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="3" y1="12" x2="21" y2="12"/>
+                            <line x1="3" y1="6" x2="21" y2="6"/>
+                            <line x1="3" y1="18" x2="21" y2="18"/>
+                        </svg>
+                    </button>
+                    <div class="breadcrumb">
+                        <a href="dashboard-enhanced.html">Home</a>
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="9 18 15 12 9 6"/>
+                        </svg>
+                        <span>Get Diet Plan</span>
+                    </div>
+                </div>
+                <div class="header-right">
+                    <div class="header-actions">
+                        <button class="icon-btn" onclick="toggleDarkMode()">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                            </svg>
+                        </button>
+                        <button class="icon-btn" id="notificationBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/>
+                            </svg>
+                            <span class="notification-badge">3</span>
+                        </button>
+                    </div>
+                    <div class="user-avatar" onclick="toggleUserMenu()">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop" alt="User">
+                    </div>
+                </div>
+            </header>
+
+            <!-- Form Content -->
+            <div class="form-page-content">
+                <!-- Hero Section -->
+                <div class="form-hero">
+                    <div class="form-hero-badge">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                        </svg>
+                        AI-Powered Nutrition
+                    </div>
+                    <h1 class="form-hero-title">Create Your Diet Plan</h1>
+                    <p class="form-hero-subtitle">Fill in your details to receive a personalized nutrition plan tailored to your goals and lifestyle.</p>
+                    <div class="form-progress">
+                        <div class="progress-steps">
+                            <div class="progress-step active">1</div>
+                            <div class="progress-line"></div>
+                            <div class="progress-step">2</div>
+                            <div class="progress-line"></div>
+                            <div class="progress-step">3</div>
+                        </div>
+                        <div class="progress-labels">
+                            <span>Personal Info</span>
+                            <span>Health Profile</span>
+                            <span>Preferences</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Form -->
+                <form id="dietPlanFormEnhanced" class="diet-plan-form-enhanced">
+                    <!-- Personal Information -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <div class="section-icon" style="background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Personal Information</h3>
+                                <p>Basic details about you</p>
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-field">
+                                <label for="age">Age</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="age" name="age" placeholder="25" min="10" max="100" required>
+                                    <span class="input-unit">years</span>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="gender">Gender</label>
+                                <select id="gender" name="gender" required>
+                                    <option value="">Select gender</option>
+                                    <option value="male">Male</option>
+                                    <option value="female">Female</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-field">
+                                <label for="height">Height</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="height" name="height" placeholder="170" min="100" max="250" required>
+                                    <span class="input-unit">cm</span>
+                                </div>
+                            </div>
+                            <div class="form-field">
+                                <label for="weight">Weight</label>
+                                <div class="input-with-unit">
+                                    <input type="number" id="weight" name="weight" placeholder="70" min="30" max="300" step="0.1" required>
+                                    <span class="input-unit">kg</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Level -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <div class="section-icon" style="background: linear-gradient(135deg, #3B82F6 0%, #2563EB 100%);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Activity Level</h3>
+                                <p>How active are you daily?</p>
+                            </div>
+                        </div>
+                        <div class="chip-grid">
+                            <input type="radio" id="sedentary" name="activityLevel" value="sedentary" required>
+                            <label for="sedentary" class="chip-radio">
+                                <div class="chip-icon">🪑</div>
+                                <div class="chip-content">
+                                    <div class="chip-title">Sedentary</div>
+                                    <div class="chip-desc">Little or no exercise</div>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="light" name="activityLevel" value="light">
+                            <label for="light" class="chip-radio">
+                                <div class="chip-icon">🚶</div>
+                                <div class="chip-content">
+                                    <div class="chip-title">Light</div>
+                                    <div class="chip-desc">1-3 days/week</div>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="moderate" name="activityLevel" value="moderate">
+                            <label for="moderate" class="chip-radio">
+                                <div class="chip-icon">🏃</div>
+                                <div class="chip-content">
+                                    <div class="chip-title">Moderate</div>
+                                    <div class="chip-desc">3-5 days/week</div>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="active" name="activityLevel" value="active">
+                            <label for="active" class="chip-radio">
+                                <div class="chip-icon">💪</div>
+                                <div class="chip-content">
+                                    <div class="chip-title">Active</div>
+                                    <div class="chip-desc">6-7 days/week</div>
+                                </div>
+                            </label>
+
+                            <input type="radio" id="veryActive" name="activityLevel" value="very-active">
+                            <label for="veryActive" class="chip-radio">
+                                <div class="chip-icon">🔥</div>
+                                <div class="chip-content">
+                                    <div class="chip-title">Very Active</div>
+                                    <div class="chip-desc">Hard exercise daily</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Health Conditions -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <div class="section-icon" style="background: linear-gradient(135deg, #EF4444 0%, #DC2626 100%);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                                    <path d="M12 2v20"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Health Conditions</h3>
+                                <p>Select any conditions you have</p>
+                            </div>
+                        </div>
+                        <div class="chip-multi-grid">
+                            <input type="checkbox" id="diabetes" name="diseases" value="diabetes">
+                            <label for="diabetes" class="chip-checkbox">
+                                <div class="chip-icon-small">💉</div>
+                                <span>Diabetes</span>
+                            </label>
+
+                            <input type="checkbox" id="thyroid" name="diseases" value="thyroid">
+                            <label for="thyroid" class="chip-checkbox">
+                                <div class="chip-icon-small">🦋</div>
+                                <span>Thyroid</span>
+                            </label>
+
+                            <input type="checkbox" id="hypertension" name="diseases" value="hypertension">
+                            <label for="hypertension" class="chip-checkbox">
+                                <div class="chip-icon-small">❤️</div>
+                                <span>Hypertension</span>
+                            </label>
+
+                            <input type="checkbox" id="pcos" name="diseases" value="pcos">
+                            <label for="pcos" class="chip-checkbox">
+                                <div class="chip-icon-small">👩</div>
+                                <span>PCOS</span>
+                            </label>
+
+                            <input type="checkbox" id="cholesterol" name="diseases" value="cholesterol">
+                            <label for="cholesterol" class="chip-checkbox">
+                                <div class="chip-icon-small">🩺</div>
+                                <span>High Cholesterol</span>
+                            </label>
+
+                            <input type="checkbox" id="none" name="diseases" value="none">
+                            <label for="none" class="chip-checkbox">
+                                <div class="chip-icon-small">✅</div>
+                                <span>None</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dietary Preferences -->
+                    <div class="form-section-card">
+                        <div class="form-section-header">
+                            <div class="section-icon" style="background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);">
+                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                                    <path d="M18 8h1a4 4 0 0 1 0 8h-1M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Dietary Preferences</h3>
+                                <p>Choose your diet style and restrictions</p>
+                            </div>
+                        </div>
+                        <div class="chip-multi-grid">
+                            <input type="checkbox" id="vegetarian" name="preferences" value="vegetarian">
+                            <label for="vegetarian" class="chip-checkbox">
+                                <div class="chip-icon-small">🥬</div>
+                                <span>Vegetarian</span>
+                            </label>
+
+                            <input type="checkbox" id="vegan" name="preferences" value="vegan">
+                            <label for="vegan" class="chip-checkbox">
+                                <div class="chip-icon-small">🌱</div>
+                                <span>Vegan</span>
+                            </label>
+
+                            <input type="checkbox" id="keto" name="preferences" value="keto">
+                            <label for="keto" class="chip-checkbox">
+                                <div class="chip-icon-small">🥓</div>
+                                <span>Keto</span>
+                            </label>
+
+                            <input type="checkbox" id="paleo" name="preferences" value="paleo">
+                            <label for="paleo" class="chip-checkbox">
+                                <div class="chip-icon-small">🍖</div>
+                                <span>Paleo</span>
+                            </label>
+
+                            <input type="checkbox" id="glutenFree" name="preferences" value="gluten-free">
+                            <label for="glutenFree" class="chip-checkbox">
+                                <div class="chip-icon-small">🌾</div>
+                                <span>Gluten-Free</span>
+                            </label>
+
+                            <input type="checkbox" id="dairyFree" name="preferences" value="dairy-free">
+                            <label for="dairyFree" class="chip-checkbox">
+                                <div class="chip-icon-small">🥛</div>
+                                <span>Dairy-Free</span>
+                            </label>
+
+                            <input type="checkbox" id="lowCarb" name="preferences" value="low-carb">
+                            <label for="lowCarb" class="chip-checkbox">
+                                <div class="chip-icon-small">🍞</div>
+                                <span>Low-Carb</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Bottom spacing for sticky button -->
+                    <div style="height: 100px;"></div>
+                </form>
+
+                <!-- Sticky Bottom CTA -->
+                <div class="sticky-bottom-cta">
+                    <div class="cta-container">
+                        <div class="cta-info">
+                            <div class="cta-title">Ready to get your plan?</div>
+                            <div class="cta-subtitle">This will take just a moment</div>
+                        </div>
+                        <button type="submit" form="dietPlanFormEnhanced" class="btn btn-primary btn-cta">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                            </svg>
+                            Generate My Diet Plan
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M5 12h14M12 5l7 7-7 7"/>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container"></div>
+    <script src="js/utils.js"></script>
+    <script src="js/form-enhanced.js"></script>
+</body>
+</html>

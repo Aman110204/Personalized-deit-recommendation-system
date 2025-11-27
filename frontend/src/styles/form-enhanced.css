@@ -1,0 +1,461 @@
+/* Enhanced Form Styles */
+
+.form-page-content {
+    padding: 0;
+    max-width: 920px;
+    margin: 0 auto;
+    padding: var(--spacing-xl) var(--spacing-xl);
+    margin-left: 48px;
+}
+
+/* Form Hero */
+.form-hero {
+    text-align: center;
+    margin-bottom: var(--spacing-xl);
+    padding: var(--spacing-lg) 0;
+}
+
+.form-hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.05) 100%);
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: 100px;
+    color: var(--primary-color);
+    font-size: 0.875rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.form-hero-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+    line-height: 1.1;
+}
+
+.form-hero-subtitle {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+}
+
+/* Progress Steps */
+.form-progress {
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.progress-steps {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.progress-step {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--bg-tertiary);
+    color: var(--text-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 0.9375rem;
+    transition: var(--transition);
+}
+
+.progress-step.active {
+    background: var(--primary-gradient);
+    color: white;
+    box-shadow: var(--shadow-green);
+    transform: scale(1.1);
+}
+
+.progress-line {
+    width: 80px;
+    height: 2px;
+    background: var(--bg-tertiary);
+    margin: 0 0.5rem;
+}
+
+.progress-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+/* Form Sections */
+.diet-plan-form-enhanced {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.form-section-card {
+    background: var(--bg-primary);
+    border-radius: 24px;
+    padding: 32px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    border: 1px solid var(--border-light);
+    transition: var(--transition);
+    animation: slideInUp 0.4s ease;
+}
+
+.form-section-card:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.form-section-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.25rem;
+    margin-bottom: 28px;
+    padding-bottom: 24px;
+    border-bottom: 2px solid var(--border-light);
+}
+
+.section-icon {
+    width: 56px;
+    height: 56px;
+    border-radius: var(--radius-lg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: var(--shadow-md);
+}
+
+.form-section-header h3 {
+    font-size: 1.375rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.form-section-header p {
+    font-size: 0.9375rem;
+    color: var(--text-secondary);
+}
+
+/* Form Grid */
+.form-grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px 28px;
+    column-gap: 28px;
+    row-gap: 24px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+.form-field label {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.625rem;
+}
+
+.form-field input,
+.form-field select {
+    padding: 0.875rem 1.125rem;
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    font-size: 0.9375rem;
+    color: var(--text-primary);
+    background: var(--bg-primary);
+    transition: var(--transition);
+    max-width: 100%;
+}
+
+.form-field input:focus,
+.form-field select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+}
+
+.input-with-unit {
+    position: relative;
+}
+
+.input-unit {
+    position: absolute;
+    right: 1.125rem;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.875rem;
+    color: var(--text-light);
+    font-weight: 600;
+    pointer-events: none;
+}
+
+.input-with-unit input {
+    padding-right: 3.5rem;
+}
+
+/* Chip Radio Buttons */
+.chip-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 16px;
+    row-gap: 12px;
+}
+
+.chip-grid input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chip-radio {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.chip-radio:hover {
+    border-color: var(--primary-light);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-sm);
+}
+
+input[type="radio"]:checked + .chip-radio {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.08) 0%, rgba(22, 163, 74, 0.05) 100%);
+    box-shadow: var(--shadow-md);
+}
+
+.chip-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.chip-content {
+    flex: 1;
+}
+
+.chip-title {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.chip-desc {
+    font-size: 0.8125rem;
+    color: var(--text-secondary);
+}
+
+/* Chip Checkboxes */
+.chip-multi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+    row-gap: 12px;
+}
+
+.chip-multi-grid input[type="checkbox"] {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.chip-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.875rem 1.125rem;
+    background: var(--bg-secondary);
+    border: 2px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: var(--transition);
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.chip-checkbox:hover {
+    border-color: var(--primary-light);
+    background: var(--bg-tertiary);
+}
+
+input[type="checkbox"]:checked + .chip-checkbox {
+    border-color: var(--primary-color);
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.05) 100%);
+    color: var(--primary-color);
+}
+
+.chip-icon-small {
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+/* Sticky Bottom CTA */
+.sticky-bottom-cta {
+    position: fixed;
+    bottom: 32px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: transparent;
+    backdrop-filter: none;
+    border: none;
+    padding: 0;
+    z-index: 100;
+    transition: var(--transition);
+    pointer-events: none;
+}
+
+.cta-container {
+    display: flex;
+    justify-content: center;
+    pointer-events: auto;
+}
+
+.cta-info {
+    display: none;
+}
+
+.cta-title {
+    font-size: 1.125rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.cta-subtitle {
+    font-size: 0.875rem;
+    color: var(--text-secondary);
+}
+
+.btn-cta {
+    padding: 1.125rem 2.5rem;
+    font-size: 1.0625rem;
+    white-space: nowrap;
+    border-radius: 100px;
+    box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+    animation: pulse-shadow 2s infinite;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.btn-cta:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(34, 197, 94, 0.45);
+}
+
+@keyframes pulse-shadow {
+    0%, 100% {
+        box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+    }
+    50% {
+        box-shadow: 0 12px 36px rgba(34, 197, 94, 0.45);
+    }
+}
+
+/* Breadcrumb */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.9375rem;
+}
+
+.breadcrumb a {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: var(--transition);
+}
+
+.breadcrumb a:hover {
+    color: var(--primary-color);
+}
+
+.breadcrumb span {
+    color: var(--text-primary);
+    font-weight: 600;
+}
+
+.breadcrumb svg {
+    color: var(--text-light);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .form-page-content {
+        margin-left: 0;
+        padding: var(--spacing-md);
+    }
+
+    .form-hero-title {
+        font-size: 2rem;
+    }
+
+    .form-hero-subtitle {
+        font-size: 1rem;
+    }
+
+    .form-grid-2 {
+        grid-template-columns: 1fr;
+    }
+
+    .chip-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .chip-multi-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .sticky-bottom-cta {
+        bottom: 16px;
+        left: 16px;
+        right: 16px;
+        transform: none;
+    }
+
+    .cta-container {
+        width: 100%;
+    }
+
+    .btn-cta {
+        width: 100%;
+    }
+
+    .breadcrumb {
+        display: none;
+    }
+
+    .form-section-card {
+        padding: 24px;
+    }
+}
